@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>.edilizia-sab s.r.l. | Costruzioni e Ristrutturazioni</title>
+    <meta name="description" content="Costruiamo i tuoi sogni, con la cura di una famiglia. Edilizia SAB è il tuo partner di fiducia per costruzioni, ristrutturazioni e manutenzioni.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        :root {
+            --brick-red: #A94D43;
+            --concrete-gray: #A1A1A1;
+            --limewash-white: #F5F5F3;
+            --charcoal: #333333;
+            --golden-ochre: #C5A065;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Lora', serif;
+            --transition-speed: 0.4s;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--limewash-white);
+            color: var(--charcoal);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* --- Custom Cursor --- */
+        .cursor-dot, .cursor-outline {
+            pointer-events: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--golden-ochre);
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--golden-ochre);
+            transition: width 0.2s ease-out, height 0.2s ease-out, border-color 0.2s ease-out;
+        }
+        .cursor-outline.hover {
+            width: 60px;
+            height: 60px;
+            border-color: var(--brick-red);
+        }
+
+        /* --- Typography & Global Elements --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        h1 { font-size: 3.5rem; color: var(--limewash-white); }
+        h2 { font-size: 2.5rem; color: var(--charcoal); margin-bottom: 2rem; }
+        h3 { font-size: 1.5rem; color: var(--brick-red); }
+        p { margin-bottom: 1rem; }
+        a {
+            color: var(--golden-ochre);
+            text-decoration: none;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            overflow: hidden;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            transition: all var(--transition-speed) ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--golden-ochre);
+            color: var(--limewash-white);
+            border: 2px solid var(--golden-ochre);
+        }
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--golden-ochre);
+            box-shadow: 0 5px 15px rgba(197, 160, 101, 0.3);
+        }
+
+        .section-subtitle {
+            font-family: var(--font-heading);
+            color: var(--golden-ochre);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* --- Scroll Reveal Animation --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header & Navigation --- */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            z-index: 1000;
+            transition: background-color var(--transition-speed) ease, padding var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+        .main-header.scrolled {
+            background-color: rgba(245, 245, 243, 0.95);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            text-decoration: none;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+        }
+        .main-nav li {
+            margin-left: 2.5rem;
+        }
+        .main-nav a {
+            color: var(--charcoal);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--golden-ochre);
+            transition: width var(--transition-speed) ease;
+        }
+        .main-nav a:hover::after, .main-nav a.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--charcoal);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3') no-repeat center center/cover;
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(51, 51, 51, 0.6);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+        .hero-content p {
+            font-size: 1.25rem;
+            color: rgba(245, 245, 243, 0.9);
+            margin: 1.5rem 0 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Services Overview --- */
+        #services-overview {
+            background-color: var(--limewash-white);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            text-align: center;
+        }
+        .service-card {
+            padding: 2rem;
+            background-color: #fff;
+            border: 1px solid #eee;
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: var(--golden-ochre);
+            margin-bottom: 1.5rem;
+        }
+        .service-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* --- Why Choose Us Section --- */
+        #why-us {
+            background: #fff;
+        }
+        .why-us-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+        .why-us-image {
+            flex: 1;
+            position: relative;
+        }
+        .why-us-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .why-us-image::before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 80%;
+            height: 80%;
+            border: 10px solid var(--golden-ochre);
+            z-index: -1;
+        }
+        .why-us-text {
+            flex: 1;
+        }
+        .usp-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+        .usp-item i {
+            font-size: 2.5rem;
+            color: var(--brick-red);
+            margin-right: 1.5rem;
+            margin-top: 0.25rem;
+        }
+        .usp-item h4 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--charcoal);
+        }
+        
+        /* --- Projects Section --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+        }
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(169, 77, 67, 0.8), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease;
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        .project-overlay h4 {
+            color: var(--limewash-white);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            transform: translateY(20px);
+            transition: transform var(--transition-speed) ease 0.1s;
+        }
+        .project-card:hover .project-overlay h4 {
+            transform: translateY(0);
+        }
+        .project-overlay p {
+            color: rgba(245, 245, 243, 0.9);
+            font-family: var(--font-body);
+            transform: translateY(20px);
+            transition: transform var(--transition-speed) ease 0.2s;
+            margin-bottom: 0;
+        }
+        .project-card:hover .project-overlay p {
+            transform: translateY(0);
+        }
+        .projects-cta {
+            text-align: center;
+            margin-top: 4rem;
+        }
+        
+        /* --- About Us Section --- */
+        #about-us {
+            background: #fff;
+        }
+        .about-us-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-image img {
+            width: 100%;
+            height: auto;
+            max-width: 500px;
+            box-shadow: 15px 15px 0px var(--concrete-gray);
+        }
+
+        /* --- Testimonials Section --- */
+        #testimonials {
+            background: url('https://images.unsplash.com/photo-1555529771-4de30a09e1b2?q=80&w=1974&auto=format&fit=crop') no-repeat center center/cover;
+            position: relative;
+            color: var(--limewash-white);
+        }
+        #testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(51, 51, 51, 0.7);
+        }
+        .testimonial-container {
+            position: relative;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .testimonial-container h2 {
+            color: var(--limewash-white);
+        }
+        .testimonial-content {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-author {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--golden-ochre);
+        }
+        .testimonial-icon {
+            font-size: 3rem;
+            color: var(--golden-ochre);
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+        
+        /* --- CTA Section --- */
+        #cta-section {
+            background-color: var(--brick-red);
+            color: var(--limewash-white);
+            text-align: center;
+        }
+        #cta-section h2 {
+            color: var(--limewash-white);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #cta-section .btn {
+            background-color: var(--limewash-white);
+            color: var(--brick-red);
+            border: 2px solid var(--limewash-white);
+            margin-top: 1rem;
+        }
+        #cta-section .btn:hover {
+            background-color: transparent;
+            color: var(--limewash-white);
+        }
+
+        /* --- Contact Section --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--concrete-gray);
+            background: #fff;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--charcoal);
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: 2px solid var(--golden-ochre);
+            border-color: var(--golden-ochre);
+        }
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .contact-info-item i {
+            font-size: 2rem;
+            color: var(--brick-red);
+            margin-right: 1.5rem;
+        }
+        .contact-info-item p { margin-bottom: 0; }
+        .contact-info-item a { color: var(--charcoal); }
+        .contact-info-item a:hover { color: var(--brick-red); }
+
+        /* --- Footer --- */
+        .main-footer {
+            background-color: var(--charcoal);
+            color: var(--concrete-gray);
+            padding: 4rem 0 2rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(161, 161, 161, 0.2);
+        }
+        .footer-column h4 {
+            font-family: var(--font-heading);
+            color: var(--limewash-white);
+            margin-bottom: 1rem;
+        }
+        .footer-column p {
+            font-size: 0.9rem;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-column ul a {
+            color: var(--concrete-gray);
+        }
+        .footer-column ul a:hover {
+            color: var(--golden-ochre);
+            padding-left: 5px;
+        }
+        .social-links a {
+            display: inline-block;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+            color: var(--concrete-gray);
+        }
+        .social-links a:hover {
+            color: var(--golden-ochre);
+            transform: scale(1.1);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 1024px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.2rem; }
+            .why-us-content, .about-us-content, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .why-us-image { margin-bottom: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            section { padding: 4rem 0; }
+            
+            .main-nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--limewash-white);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                clip-path: circle(0px at 100% -10%);
+                transition: all 1s ease-out;
+            }
+            .main-nav.active {
+                clip-path: circle(150% at 90% -10%);
+            }
+            .main-nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            .main-nav li {
+                margin: 2rem 0;
+            }
+            .main-nav a {
+                font-size: 1.5rem;
+            }
+
+            .hamburger {
+                display: block;
+            }
+            .hamburger.active .bar1 {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            .hamburger.active .bar2 {
+                opacity: 0;
+            }
+            .hamburger.active .bar3 {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+            
+            .container { padding: 0 1rem; }
+            #hero { height: 90vh; }
+            .why-us-content { gap: 2rem; }
+            .about-us-content { gap: 3rem; }
+            .about-image { order: -1; }
+            .about-image img { box-shadow: 10px 10px 0px var(--concrete-gray); }
+            .contact-wrapper { gap: 3rem; }
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .social-links { margin-top: 1rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <header class="main-header" id="main-header">
+        <div class="container header-content">
+            <a href="#hero" class="logo">.edilizia-sab</a>
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="#hero" class="active">Home</a></li>
+                    <li><a href="#about-us">Chi Siamo</a></li>
+                    <li><a href="#services-overview">Servizi</a></li>
+                    <li><a href="#projects">Progetti</a></li>
+                    <li><a href="#contact">Contattaci</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <div class="bar1"></div>
+                <div class="bar2"></div>
+                <div class="bar3"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content reveal">
+                <h1>Costruiamo i tuoi sogni, con la cura di una famiglia.</h1>
+                <p>Edilizia SAB: dal 1998, il tuo partner di fiducia per costruzioni e ristrutturazioni che durano nel tempo.</p>
+                <a href="#projects" class="btn btn-primary">Scopri i Nostri Progetti</a>
+            </div>
+        </section>
+
+        <section id="services-overview">
+            <div class="container">
+                <div class="text-center reveal">
+                    <span class="section-subtitle">I Nostri Servizi</span>
+                    <h2>Dalla Progettazione alla Consegna</h2>
+                    <p style="max-width: 700px; margin: 0 auto 3rem;">Offriamo una gamma completa di servizi edili per soddisfare ogni esigenza, garantendo qualità e professionalità in ogni fase.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card reveal" style="transition-delay: 0.1s;">
+                        <i class='bx bx-home-heart'></i>
+                        <h3>Ristrutturazioni Complete</h3>
+                        <p>Trasformiamo i tuoi spazi, interni ed esterni, con soluzioni su misura che uniscono estetica e funzionalità.</p>
+                    </div>
+                    <div class="service-card reveal" style="transition-delay: 0.2s;">
+                        <i class='bx bx-building-house'></i>
+                        <h3>Nuove Costruzioni</h3>
+                        <p>Realizziamo edifici residenziali e commerciali da zero, seguendo i più alti standard di qualità e sicurezza.</p>
+                    </div>
+                    <div class="service-card reveal" style="transition-delay: 0.3s;">
+                        <i class='bx bx-shield-quarter'></i>
+                        <h3>Rifacimento Tetti e Facciate</h3>
+                        <p>Interventi specializzati per proteggere e valorizzare il tuo immobile, migliorandone l'efficienza energetica.</p>
+                    </div>
+                    <div class="service-card reveal" style="transition-delay: 0.4s;">
+                        <i class='bx bx-wrench'></i>
+                        <h3>Manutenzioni</h3>
+                        <p>Servizi di manutenzione ordinaria e straordinaria per garantire la longevità e il valore della tua proprietà.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-us">
+            <div class="container why-us-content reveal">
+                <div class="why-us-image">
+                    <img src="https://images.unsplash.com/photo-1574758504242-cb247503a453?q=80&w=1974&auto=format&fit=crop" alt="Artigiano al lavoro su un progetto di costruzione">
+                </div>
+                <div class="why-us-text">
+                    <span class="section-subtitle">Perché Sceglierci</span>
+                    <h2>Un Partner Unico per la tua Casa</h2>
+                    <div class="usp-item">
+                        <i class='bx bx-user-check'></i>
+                        <div>
+                            <h4>Unico Interlocutore</h4>
+                            <p>Gestiamo ogni fase del progetto, dalla burocrazia alla scelta dei materiali, liberandoti da ogni preoccupazione.</p>
+                        </div>
+                    </div>
+                    <div class="usp-item">
+                        <i class='bx bxs-group'></i>
+                        <div>
+                            <h4>Tradizione di Famiglia</h4>
+                            <p>Il nostro nome è la nostra garanzia. Portiamo passione, integrità e impegno personale in ogni cantiere.</p>
+                        </div>
+                    </div>
+                    <div class="usp-item">
+                        <i class='bx bxs-badge-check'></i>
+                        <div>
+                            <h4>Qualità Certificata</h4>
+                            <p>Utilizziamo solo materiali di prima scelta e artigiani qualificati per assicurare risultati eccellenti e duraturi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <div class="text-center reveal">
+                    <span class="section-subtitle">Portfolio</span>
+                    <h2>Progetti Realizzati con Passione</h2>
+                    <p style="max-width: 700px; margin: 0 auto 3rem;">Ogni progetto racconta una storia di trasformazione e soddisfazione. Ecco alcuni dei nostri lavori più recenti.</p>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card reveal">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop" alt="Ristrutturazione villa moderna">
+                        <div class="project-overlay">
+                            <h4>Ristrutturazione Villa a Como</h4>
+                            <p>Interni ed Esterni</p>
+                        </div>
+                    </div>
+                    <div class="project-card reveal">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop" alt="Nuova costruzione casa unifamiliare">
+                        <div class="project-overlay">
+                            <h4>Nuova Costruzione a Varese</h4>
+                            <p>Edificio Residenziale</p>
+                        </div>
+                    </div>
+                    <div class="project-card reveal">
+                        <img src="https://images.unsplash.com/photo-1600607687932-e3edd2c0208c?q=80&w=1974&auto=format&fit=crop" alt="Interno di un appartamento ristrutturato">
+                        <div class="project-overlay">
+                            <h4>Recupero Sottotetto a Milano</h4>
+                            <p>Ristrutturazione Interna</p>
+                        </div>
+                    </div>
+                    <div class="project-card reveal">
+                        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?q=80&w=1974&auto=format&fit=crop" alt="Facciata di un edificio rinnovata">
+                        <div class="project-overlay">
+                            <h4>Rifacimento Facciata Condominiale</h4>
+                            <p>Cappotto Termico e Finiture</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="projects-cta reveal">
+                    <a href="#contact" class="btn btn-primary">Richiedi un Preventivo</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="about-us">
+            <div class="container about-us-content reveal">
+                 <div class="about-text">
+                    <span class="section-subtitle">La Nostra Storia</span>
+                    <h2>Una Passione Tramandata di Padre in Figlio</h2>
+                    <p>Fondata nel 1998 da [Nome Fondatore], .edilizia-sab nasce dal desiderio di portare qualità e onestà nel mondo delle costruzioni. Oggi, continuiamo a operare con gli stessi valori, unendo la saggezza della tradizione alle più moderne tecniche costruttive.</p>
+                    <p>Crediamo che costruire o ristrutturare una casa sia uno dei passi più importanti nella vita di una persona. Per questo, mettiamo il cliente al centro di ogni decisione, garantendo trasparenza, ascolto e un rapporto di fiducia che va oltre la semplice esecuzione dei lavori.</p>
+                 </div>
+                 <div class="about-image">
+                     <img src="https://images.unsplash.com/photo-1529400971008-f566de0e6dfc?q=80&w=1974&auto=format&fit=crop" alt="Padre e figlio costruttori che guardano un progetto">
+                 </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container testimonial-container reveal">
+                <div class="testimonial-icon"><i class='bx bxs-quote-alt-left'></i></div>
+                <h2 class="reveal">Dicono di Noi</h2>
+                <p class="testimonial-content">".edilizia-sab ha trasformato la nostra vecchia casa nel nido che abbiamo sempre sognato. Professionali, puntuali e sempre disponibili. La gestione familiare fa davvero la differenza: ci siamo sentiti ascoltati e capiti in ogni momento."</p>
+                <p class="testimonial-author">- Famiglia Rossi, Varese</p>
+            </div>
+        </section>
+
+        <section id="cta-section">
+            <div class="container reveal">
+                <h2>Pronto a dare forma alle tue idee?</h2>
+                <a href="#contact" class="btn">Richiedi un Preventivo Gratuito</a>
+            </div>
+        </section>
+        
+        <section id="contact">
+            <div class="container">
+                <div class="text-center reveal">
+                    <span class="section-subtitle">Contattaci</span>
+                    <h2>Parliamo del Tuo Progetto</h2>
+                    <p style="max-width: 700px; margin: 0 auto 3rem;">Compila il modulo o utilizza i nostri contatti diretti. Ti risponderemo entro 24 ore. Per urgenze, chiamaci direttamente.</p>
+                </div>
+                <div class="contact-wrapper reveal">
+                    <div class="contact-form">
+                        <form>
+                            <input type="text" name="name" placeholder="Il tuo Nome" required>
+                            <input type="email" name="email" placeholder="La tua Email" required>
+                            <input type="tel" name="phone" placeholder="Numero di Telefono">
+                            <textarea name="message" placeholder="Descrivi il tuo progetto..." required></textarea>
+                            <button type="submit" class="btn btn-primary">Invia Richiesta</button>
+                        </form>
+                    </div>
+                    <div class="contact-info">
+                         <h3>Contatti Diretti</h3>
+                         <p>Siamo a tua completa disposizione per sopralluoghi e consulenze.</p>
+                         <div class="contact-info-item">
+                             <i class='bx bxs-phone'></i>
+                             <div>
+                                 <h4>Telefono</h4>
+                                 <p><a href="tel:+391234567890">+39 123 456 7890</a></p>
+                             </div>
+                         </div>
+                         <div class="contact-info-item">
+                             <i class='bx bxs-envelope'></i>
+                             <div>
+                                 <h4>Email</h4>
+                                 <p><a href="mailto:info@ediliziasab.it">info@ediliziasab.it</a></p>
+                             </div>
+                         </div>
+                         <div class="contact-info-item">
+                            <i class='bx bxs-map'></i>
+                            <div>
+                                <h4>Sede Operativa</h4>
+                                <p>Via Roma, 1 - 21100 Varese (VA), Italia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>.edilizia-sab s.r.l.</h4>
+                    <p>Costruiamo valore, dal 1998. La tua impresa edile di fiducia per progetti che durano una vita.</p>
+                    <p>P.IVA 01234567890</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Link Utili</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#about-us">Chi Siamo</a></li>
+                        <li><a href="#services-overview">Servizi</a></li>
+                        <li><a href="#projects">Progetti</a></li>
+                        <li><a href="#contact">Contatti</a></li>
+                    </ul>
+                </div>
+                 <div class="footer-column">
+                    <h4>I Nostri Servizi</h4>
+                    <ul>
+                        <li><a href="#services-overview">Ristrutturazioni</a></li>
+                        <li><a href="#services-overview">Nuove Costruzioni</a></li>
+                        <li><a href="#services-overview">Tetti e Facciate</a></li>
+                        <li><a href="#services-overview">Manutenzioni</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Seguici</h4>
+                    <p>Rimani aggiornato sui nostri ultimi lavori.</p>
+                    <div class="social-links">
+                        <a href="#"><i class='bx bxl-facebook-square'></i></a>
+                        <a href="#"><i class='bx bxl-instagram-alt'></i></a>
+                        <a href="#"><i class='bx bxl-linkedin-square'></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 .edilizia-sab s.r.l. Tutti i diritti riservati. </p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Custom Cursor ---
+            const cursorDot = document.querySelector('.cursor-dot');
+            const cursorOutline = document.querySelector('.cursor-outline');
+            const interactiveElements = document.querySelectorAll('a, button, input, textarea, .project-card, .service-card');
+
+            let cursorVisible = false;
+
+            window.addEventListener('mousemove', e => {
+                if (!cursorVisible) {
+                    cursorDot.style.opacity = '1';
+                    cursorOutline.style.opacity = '1';
+                    cursorVisible = true;
+                }
+                const posX = e.clientX;
+                const posY = e.clientY;
+
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+
+                cursorOutline.animate({
+                    left: `${posX}px`,
+                    top: `${posY}px`
+                }, { duration: 500, fill: "forwards" });
+            });
+            
+            document.body.addEventListener('mouseleave', () => {
+                 cursorDot.style.opacity = '0';
+                 cursorOutline.style.opacity = '0';
+                 cursorVisible = false;
+            });
+
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseover', () => cursorOutline.classList.add('hover'));
+                el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hover'));
+            });
+
+            // --- Sticky Header ---
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // --- Mobile Navigation ---
+            const hamburger = document.getElementById('hamburger');
+            const nav = document.getElementById('main-nav');
+            const navLinks = nav.querySelectorAll('a');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                nav.classList.toggle('active');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    nav.classList.remove('active');
+                });
+            });
+            
+            // --- Active Nav Link on Scroll ---
+            const sections = document.querySelectorAll('section[id]');
+            window.addEventListener('scroll', navHighlighter);
+
+            function navHighlighter() {
+                let scrollY = window.pageYOffset;
+                sections.forEach(current => {
+                    const sectionHeight = current.offsetHeight;
+                    const sectionTop = current.offsetTop - 150;
+                    let sectionId = current.getAttribute('id');
+                    
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        document.querySelector('.main-nav a[href*=' + sectionId + ']').classList.add('active');
+                    } else {
+                        document.querySelector('.main-nav a[href*=' + sectionId + ']').classList.remove('active');
+                    }
+                });
+            }
+
+
+            // --- Scroll Reveal Animation ---
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
